@@ -1,0 +1,130 @@
+{% extends 'library/base.html' %}
+{% block body_class %}dark-layout{% endblock %}
+{% block title %}Issued Books{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Issued Books</h1>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <select name="status" class="form-select form-select-sm">
+                <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+                <option value="overdue" {% if status_filter == 'overdue' %}selected{% endif %}>Overdue</option>
+                <option value="returned" {% if status_filter == 'returned' %}selected{% endif %}>Returned</option>
+                <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <select name="sort" class="form-select form-select-sm">
+                <option value="">Sort: Latest</option>
+                <option value="overdue" {% if sort_mode == 'overdue' %}selected{% endif %}>Overdue First</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-sm btn-outline-primary">Apply</button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issue Date</th>
+                    <th>Return By</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.book.title }}</td>
+                    <td>{{ record.member.username }}</td>
+                    <td>{{ record.issue_date|date:"Y-m-d H:i" }}</td>
+                    <td>{{ record.return_by|date:"Y-m-d" }}</td>
+                    <td>
+                        {% if record.return_date %}
+                            <span class="badge bg-secondary">Returned</span>
+                        {% elif record.is_overdue %}
+                            <span class="badge bg-danger">Overdue {{ record.overdue_days }}d (Fine ₹{{ record.fine_preview }})</span>
+                        {% else %}
+                            <span class="badge bg-success">Within Period</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not record.return_date %}
+                            {% if is_staff %}
+                                <a href="{% url 'return_book' record.id %}" class="btn btn-sm btn-success">Return</a>
+                            {% else %}
+                                <button type="button" class="btn btn-sm btn-primary return-btn" data-book-id="{{ record.book.id }}" data-issue-id="{{ record.id }}" data-fine="{{ record.fine_preview }}" data-overdue="{{ record.is_overdue|yesno:'1,0' }}">Return</button>
+                            {% endif %}
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                                        <td colspan="6">No books are currently issued by you.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back to Home</a>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+{% if not is_staff %}
+<script>
+(function(){
+    function getCookie(name){
+        let cookieValue = null; 
+        if(document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for(let i=0;i<cookies.length;i++){
+                const c = cookies[i].trim();
+                if(c.startsWith(name + '=')) { cookieValue = decodeURIComponent(c.substring(name.length+1)); break; }
+            }
+        }
+        return cookieValue;
+    }
+
+    document.querySelectorAll('.return-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if(btn.disabled) return;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Returning...';
+            const bookId = btn.dataset.bookId;
+            fetch(`/api/return/${bookId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken') || ''
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Request sent successfully!');
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                } else {
+                    alert(data.message || 'Error returning book');
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            })
+            .catch(err => {
+                alert('Network error');
+                btn.disabled = false;
+                btn.textContent = originalText;
+            });
+        });
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}
+

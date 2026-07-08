@@ -1,0 +1,375 @@
+{% extends 'library/base.html' %} 
+{% load static %} 
+{% block title %}Add Book{% endblock %} 
+{% block body_class %}dark-layout{% endblock %} 
+{% block content %} 
+<div class="row justify-content-center"> 
+    <div class="col-md-10 col-lg-8 col-xl-7"> 
+        <div class="card bg-dark text-white shadow-lg border-0 mt-4 mb-5"> 
+            <div class="card-body p-4"> 
+                <h2 class="h3 mb-4 text-info text-center"><i class="fas fa-plus-circle me-2"></i>Add New Book</h2> 
+                <form method="post" enctype="multipart/form-data" autocomplete="off" id="bookForm"> 
+                    {% csrf_token %} 
+                     
+                    <!-- Row 1: Title and Author --> 
+                    <div class="row mb-3"> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_title"> 
+                                Title <span class="text-danger">*</span> 
+                            </label> 
+                            {{ form.title }} 
+                            {% if form.title.errors %} 
+                                <div class="text-danger small mt-1">{{ form.title.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_author"> 
+                                Author <span class="text-danger">*</span> 
+                            </label> 
+                            {{ form.author }} 
+                            {% if form.author.errors %} 
+                                <div class="text-danger small mt-1">{{ form.author.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                    </div> 
+ 
+                    <!-- Row 2: Publisher and ISBN --> 
+                    <div class="row mb-3"> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_publisher"> 
+                                Publisher 
+                            </label> 
+                            {{ form.publisher }} 
+                            {% if form.publisher.errors %} 
+                                <div class="text-danger small mt-1">{{ form.publisher.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_isbn"> 
+                                ISBN (13 digits) <span class="text-danger">*</span> 
+                            </label> 
+                            {{ form.isbn }} 
+                            {% if form.isbn.errors %} 
+                                <div class="text-danger small mt-1">{{ form.isbn.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                    </div> 
+ 
+                    <!-- Row 3: Genre and Category --> 
+                    <div class="row mb-3"> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_genre"> 
+                                Genre 
+                            </label> 
+                            {{ form.genre }} 
+                            {% if form.genre.errors %} 
+                                <div class="text-danger small mt-1">{{ form.genre.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_department"> 
+                                Category 
+                            </label>
+
+{{ form.department }} 
+                            {% if form.department.errors %} 
+                                <div class="text-danger small mt-1">{{ form.department.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                    </div> 
+ 
+                    <!-- Row 4: Language and Add Copies --> 
+                    <div class="row mb-3"> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_language"> 
+                                Language 
+                            </label> 
+                            {{ form.language }} 
+                            {% if form.language.errors %} 
+                                <div class="text-danger small mt-1">{{ form.language.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                        <div class="col-md-6"> 
+                            <label class="form-label text-light" for="id_add_copies"> 
+                                Add Copies <span class="text-danger">*</span> 
+                            </label> 
+                            {{ form.add_copies }} 
+                            {% if form.add_copies.errors %} 
+                                <div class="text-danger small mt-1">{{ form.add_copies.errors|striptags }}</div> 
+                            {% endif %} 
+                        </div> 
+                    </div> 
+ 
+                    <!-- Row 5: Cover Image Dropbox (Full Width) --> 
+                    <div class="mb-3"> 
+                        <label class="form-label text-light"> 
+                            Cover Image 
+                        </label> 
+                        <!-- Custom Drag & Drop File Upload --> 
+                        <div class="file-upload-container"> 
+                            <div class="file-upload-box" id="fileUploadBox"> 
+                                <div class="upload-icon"> 
+                                    <i class="fas fa-cloud-upload-alt"></i> 
+                                </div> 
+                                <div class="upload-text"> 
+                                    <p class="drag-text">Drag & Drop</p> 
+                                    <p class="or-text">or <span class="browse-link">browse</span></p> 
+                                </div> 
+                                <div class="file-info"> 
+                                    <p class="file-types">Supports: JPEG, JPG, PNG</p> 
+                                </div> 
+                            </div> 
+                            <input type="file" id="id_cover_image" name="cover_image" accept="image/*" style="display: none;"> 
+                            <div class="file-preview" id="filePreview" style="display: none;"> 
+                                <img id="previewImage" src="" alt="Preview"> 
+                                <div class="file-details"> 
+                                    <p id="fileName"></p> 
+                                    <button type="button" class="remove-file" id="removeFile">Remove</button> 
+                                </div> 
+                            </div> 
+                        </div> 
+                        {% if form.cover_image.errors %} 
+                            <div class="text-danger small mt-1">{{ form.cover_image.errors|striptags }}</div> 
+                        {% endif %} 
+                    </div> 
+ 
+                    <button type="submit" class="btn btn-info w-100 fw-bold py-2 mt-3"><i class="fas fa-plus me-1"></i>Add Book</button> 
+                </form> 
+            </div> 
+        </div> 
+    </div> 
+</div> 
+ 
+<style> 
+.file-upload-container { 
+    margin-top: 0.5rem;
+} 
+ 
+.file-upload-box { 
+    border: 2px dashed #007bff; 
+    border-radius: 12px; 
+    padding: 40px 20px; 
+    text-align: center; 
+    background: rgba(0, 123, 255, 0.05); 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+    position: relative; 
+} 
+ 
+.file-upload-box:hover { 
+    border-color: #0056b3; 
+    background: rgba(0, 123, 255, 0.1); 
+} 
+ 
+.file-upload-box.dragover { 
+    border-color: #28a745; 
+    background: rgba(40, 167, 69, 0.1); 
+} 
+ 
+.upload-icon { 
+    font-size: 3rem; 
+    color: #007bff; 
+    margin-bottom: 15px; 
+} 
+ 
+.drag-text { 
+    font-size: 1.2rem; 
+    font-weight: 600; 
+    color: #ffffff; 
+    margin-bottom: 5px; 
+} 
+ 
+.or-text { 
+    color: #adb5bd; 
+    margin-bottom: 15px; 
+} 
+ 
+.browse-link { 
+    color: #007bff; 
+    text-decoration: underline; 
+    cursor: pointer; 
+} 
+ 
+.browse-link:hover { 
+    color: #0056b3; 
+} 
+ 
+.file-types { 
+    font-size: 0.875rem; 
+    color: #6c757d; 
+    margin: 0; 
+} 
+ 
+.file-preview { 
+    border: 2px solid #28a745; 
+    border-radius: 12px; 
+    padding: 20px; 
+    background: rgba(40, 167, 69, 0.05); 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+} 
+ 
+.file-preview img { 
+    width: 80px; 
+    height: 80px; 
+    object-fit: cover; 
+    border-radius: 8px; 
+} 
+ 
+.file-details { 
+    flex-grow: 1; 
+} 
+ 
+.file-details p { 
+    margin: 0 0 10px 0; 
+    color: #ffffff; 
+    font-weight: 500; 
+} 
+ 
+.remove-file { 
+    background: #dc3545; 
+    color: white; 
+    border: none; 
+    padding: 5px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.875rem; 
+} 
+ 
+.remove-file:hover { 
+    background: #c82333; 
+} 
+ 
+/* Custom form field styling */ 
+.form-control { 
+    background-color: #343a40; 
+    border: 1px solid #495057; 
+    color: #ffffff; 
+} 
+ 
+.form-control:focus { 
+    background-color: #343a40; 
+    border-color: #17a2b8; 
+    box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25); 
+    color: #ffffff; 
+} 
+ 
+.form-control::placeholder { 
+    color: #adb5bd; 
+} 
+</style> 
+ 
+<script> 
+document.addEventListener('DOMContentLoaded', function() { 
+    const fileUploadBox = document.getElementById('fileUploadBox'); 
+    const fileInput = document.getElementById('id_cover_image'); 
+    const filePreview = document.getElementById('filePreview'); 
+    const previewImage = document.getElementById('previewImage'); 
+    const fileName = document.getElementById('fileName'); 
+    const removeFileBtn = document.getElementById('removeFile'); 
+    const browseLink = document.querySelector('.browse-link'); 
+ 
+    // Click to browse files 
+    fileUploadBox.addEventListener('click', () => { 
+        fileInput.click(); 
+    }); 
+ 
+    browseLink.addEventListener('click', (e) => { 
+        e.stopPropagation(); 
+        fileInput.click(); 
+    }); 
+ 
+    // Drag and drop functionality 
+    fileUploadBox.addEventListener('dragover', (e) => { 
+        e.preventDefault(); 
+        fileUploadBox.classList.add('dragover'); 
+    }); 
+ 
+    fileUploadBox.addEventListener('dragleave', () => { 
+        fileUploadBox.classList.remove('dragover'); 
+    }); 
+ 
+    fileUploadBox.addEventListener('drop', (e) => { 
+        e.preventDefault(); 
+        fileUploadBox.classList.remove('dragover'); 
+         
+        const files = e.dataTransfer.files; 
+        if (files.length > 0) { 
+            const file = files[0]; 
+            if (file.type.startsWith('image/')) { 
+                handleFileSelect(file); 
+            } 
+        } 
+    }); 
+ 
+    // File input change 
+    fileInput.addEventListener('change', (e) => { 
+        if (e.target.files.length > 0) { 
+            handleFileSelect(e.target.files[0]); 
+        } 
+    }); 
+ 
+    // Remove file 
+    removeFileBtn.addEventListener('click', () => { 
+        fileInput.value = ''; 
+        fileUploadBox.style.display = 'block';
+        filePreview.style.display = 'none'; 
+    }); 
+ 
+    function handleFileSelect(file) { 
+        // Update the file input 
+        const dataTransfer = new DataTransfer(); 
+        dataTransfer.items.add(file); 
+        fileInput.files = dataTransfer.files; 
+ 
+        // Show preview 
+        const reader = new FileReader(); 
+        reader.onload = (e) => { 
+            previewImage.src = e.target.result; 
+            fileName.textContent = file.name; 
+            fileUploadBox.style.display = 'none'; 
+            filePreview.style.display = 'flex'; 
+        }; 
+        reader.readAsDataURL(file); 
+    } 
+}); 
+</script> 
+{% endblock %} 
+        font-size: 0.98rem; 
+        color: #00bcd4; 
+        font-weight: 500; 
+        margin-left: 1.5rem; 
+    } 
+    @media (max-width: 600px) { 
+        .add-book-header-content, .add-book-footer-content { 
+            flex-direction: column; 
+            align-items: flex-start; 
+            padding: 0 0.7rem; 
+        } 
+        .add-book-header-title { 
+            margin-bottom: 0.5rem; 
+        } 
+        .add-book-footer-tagline { 
+            margin-left: 0; 
+            margin-top: 0.3rem; 
+        } 
+        .add-book-card { 
+            padding: 1.2rem 0.7rem 1.2rem 0.7rem; 
+            max-width: 98vw; 
+        } 
+        .add-book-title { 
+            font-size: 1.3rem; 
+        } 
+    } 
+    @keyframes fadeInUp { 
+        from { opacity: 0; transform: translateY(40px); } 
+        to { opacity: 1; transform: translateY(0); } 
+    } 
+    @keyframes fadeInField { 
+        from { opacity: 0; transform: translateY(20px); } 
+        to { opacity: 1; transform: translateY(0); } 
+    } 
+    </style> 
+</body> 
+</html>

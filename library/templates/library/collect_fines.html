@@ -1,0 +1,173 @@
+<script>
+// Get CSRF token from cookie (Django recommended)
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+function getCSRFToken() {
+    return getCookie('csrftoken');
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const acceptBtns = document.querySelectorAll('.accept-btn');
+    acceptBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            console.log('Collect button clicked for fineId:', this.getAttribute('data-id'));
+            const fineId = this.getAttribute('data-id');
+            fetch(`/fines/collect/${fineId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCSRFToken(),
+                    'Accept': 'application/json',
+                },
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Network response was not ok');
+                return res.json();
+            })
+            .then(data => {
+                if(data.status === 'success') {
+                    this.closest('tr').remove();
+                } else {
+                    alert(data.message || 'Error collecting fine.');
+                }
+            })
+            .catch(err => {
+                console.error('Collect fine failed:', err);
+                alert('Failed to collect fine. See console for details.');
+            });
+        });
+    });
+    const declineBtns = document.querySelectorAll('.decline-btn');
+    declineBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            console.log('Waive button clicked for fineId:', this.getAttribute('data-id'));
+            const fineId = this.getAttribute('data-id');
+            fetch(`/fines/waive/${fineId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCSRFToken(),
+                    'Accept': 'application/json',
+                },
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Network response was not ok');
+                return res.json();
+            })
+            .then(data => {
+                if(data.status === 'success') {
+                    this.closest('tr').remove();
+                } else {
+                    alert(data.message || 'Error waiving fine.');
+                }
+            })
+            .catch(err => {
+                console.error('Waive fine failed:', err);
+                alert('Failed to waive fine. See console for details.');
+            });
+        });
+    });
+});
+</script>
+{% extends 'library/base.html' %}
+{% block title %}Collect Fines{% endblock %}
+{% block body_class %}dark-layout{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4 text-info"><i class="fas fa-rupee-sign me-2"></i>Collect Fines</h1>
+    <div class="card bg-dark text-white shadow-lg border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Member</th>
+                            <th>Type</th>
+                            <th>Request Time</th>
+                            <th>Borrowed Time</th>
+                            <th>Penalty</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for fine in pending_fines %}
+                        <tr>
+                            <td>{{ fine.issue_record.book.title }}</td>
+                            <td>{{ fine.issue_record.book.author }}</td>
+                            <td>{{ fine.issue_record.book.isbn }}</td>
+                            <td>{{ fine.member.username }}</td>
+                            <td>Fine</td>
+                            <td>{{ fine.created_at|date:'Y-m-d H:i' }}</td>
+                            <td>{{ fine.issue_record.issue_date|date:'Y-m-d H:i' }}</td>
+                            <td><span class="badge bg-danger">₹{{ fine.amount }}</span></td>
+                            <td>
+                                <div class="cap-control" aria-label="Fine actions">
+                                    <button class="cap-btn accept-btn" data-id="{{ fine.id }}" title="Collect"><i class="fas fa-check"></i></button>
+                                    <button class="cap-btn decline-btn" data-id="{{ fine.id }}" title="Waive"><i class="fas fa-times"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="9" class="text-center">No pending fines.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<input type="hidden" id="csrfmiddlewaretoken" value="{{ csrf_token }}">
+<style>
+.cap-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.cap-btn {
+    border: 1px solid #888;
+    background: #232323;
+    color: #fff;
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    cursor: pointer;
+    outline: none;
+}
+.cap-btn.accept-btn {
+    border-color: #28a745;
+    color: #28a745;
+}
+.cap-btn.accept-btn:hover {
+    background: #28a745;
+    color: #fff;
+}
+.cap-btn.decline-btn {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+.cap-btn.decline-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,121 @@
+{% extends 'library/base.html' %}
+{% block title %}User Preferences{% endblock %}
+{% block body_class %}dark-layout{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2><i class="fas fa-cog me-2"></i>User Preferences</h2>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Customize Your Experience</h5>
+                    
+                    <form id="preferencesForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="theme" class="form-label">Theme</label>
+                            <select class="form-select" id="theme" name="theme">
+                                <option value="light" {% if theme == 'light' %}selected{% endif %}>Light</option>
+                                <option value="dark" {% if theme == 'dark' %}selected{% endif %}>Dark</option>
+                                <option value="auto" {% if theme == 'auto' %}selected{% endif %}>Auto</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="books_per_page" class="form-label">Books Per Page</label>
+                            <select class="form-select" id="books_per_page" name="books_per_page">
+                                <option value="10" {% if books_per_page == 10 %}selected{% endif %}>10</option>
+                                <option value="20" {% if books_per_page == 20 %}selected{% endif %}>20</option>
+                                <option value="50" {% if books_per_page == 50 %}selected{% endif %}>50</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="default_view" class="form-label">Default View</label>
+                            <select class="form-select" id="default_view" name="default_view">
+                                <option value="grid" {% if default_view == 'grid' %}selected{% endif %}>Grid</option>
+                                <option value="list" {% if default_view == 'list' %}selected{% endif %}>List</option>
+                                <option value="table" {% if default_view == 'table' %}selected{% endif %}>Table</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="language" class="form-label">Preferred Language</label>
+                            <select class="form-select" id="language" name="language">
+                                <option value="en" {% if preferred_language == 'en' %}selected{% endif %}>English</option>
+                                <option value="hi" {% if preferred_language == 'hi' %}selected{% endif %}>Hindi</option>
+                                <option value="es" {% if preferred_language == 'es' %}selected{% endif %}>Spanish</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Preferences
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Current Settings</h5>
+                    
+                    <div class="mb-2">
+                        <strong>Theme:</strong> <span class="text-info">{{ theme|title }}</span>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Books Per Page:</strong> <span class="text-info">{{ books_per_page }}</span>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Default View:</strong> <span class="text-info">{{ default_view|title }}</span>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Language:</strong> <span class="text-info">{{ preferred_language|upper }}</span>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Last Updated:</strong> <span class="text-info">{{ last_update }}</span>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Visit Count:</strong> <span class="text-info">{{ visit_count }}</span>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Session ID:</strong> <span class="text-info">{{ session_key|slice:":8" }}...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('preferencesForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch('{% url "user_preferences" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('Preferences saved successfully!');
+            location.reload();
+        } else {
+            alert('Error saving preferences');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error saving preferences');
+    });
+});
+</script>
+{% endblock %}

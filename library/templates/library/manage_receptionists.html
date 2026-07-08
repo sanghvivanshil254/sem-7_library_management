@@ -1,0 +1,126 @@
+{% extends 'library/base.html' %}
+{% block body_class %}dark-layout{% endblock %}
+{% load static %}
+
+{% block title %}Manage Receptionists{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-users-cog"></i> Manage Receptionists</h1>
+        <a href="{% url 'manage_users' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to User Management
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Receptionists & Staff</h5>
+            <div>
+                <span class="badge bg-info me-2">{{ receptionists_data|length }} Total</span>
+                <a href="{% url 'register_librarian' %}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-user-plus"></i> Add New Receptionist
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Serial No.</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for receptionist in receptionists_data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ receptionist.name }}</td>
+                            <td>{{ receptionist.username }}</td>
+                            <td>{{ receptionist.email }}</td>
+                            <td>
+                                {% if receptionist.role == 'Admin' %}
+                                    <span class="badge bg-danger">Admin</span>
+                                {% elif receptionist.role == 'Receptionist' %}
+                                    <span class="badge bg-warning">Receptionist</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ receptionist.role }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if receptionist.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if receptionist.last_login %}
+                                    {{ receptionist.last_login|date:"M d, Y H:i" }}
+                                {% else %}
+                                    <span class="text-muted">Never</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{% url 'edit_librarian' receptionist.id %}" class="btn btn-sm btn-outline-primary" title="Edit Profile">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    {% if receptionist.username != user.username %}
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete('{{ receptionist.username }}', {{ receptionist.id }})" title="Delete Account">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center">No receptionists found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the account for <strong id="deleteUsername"></strong>?</p>
+                <p class="text-danger"><i class="fas fa-exclamation-triangle"></i> This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete(username, userId) {
+    document.getElementById('deleteUsername').textContent = username;
+    document.getElementById('deleteForm').action = '{% url "delete_librarian" 0 %}'.replace('0', userId);
+    new bootstrap.Modal(document.getElementById('deleteModal')).show();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'library/base.html' %}
+{% block body_class %}dark-layout{% endblock %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+  <h2>Library Reports</h2>
+  
+  <div class="report-item">
+    <h3>Total Books:</h3>
+    <p>{{ total_books }}</p>
+  </div>
+
+  <div class="report-item">
+    <h3>Total Members:</h3>
+    <p>{{ total_members }}</p>
+  </div>
+
+  <div class="report-item">
+    <h3>Overdue Books:</h3>
+    <p>{{ overdue_books }}</p>
+    {% if overdue_books_list %}
+  <table class="data-table" style="margin-top:10px;">
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Days Overdue</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rec in overdue_books_list %}
+        <tr>
+          <td>{{ rec.book.title }}</td>
+          <td>{{ rec.member.username }}</td>
+          <td>{{ rec.issue_date|date:"Y-m-d" }}</td>
+          <td>{{ rec.due_date|date:"Y-m-d" }}</td>
+          <td>{{ rec.days_overdue }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No overdue books right now.</p>
+    {% endif %}
+  </div>
+  
+{% endblock %}

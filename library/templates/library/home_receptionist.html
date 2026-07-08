@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Receptionist Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        html {
+            height: 100%;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("{% static 'library/images/home.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            color: #333;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .content-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px #f0f0f0;
+        }
+
+        p {
+            margin-top: 0;
+        }
+
+        nav {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2980b9;
+            font-weight: 600;
+            padding: 12px 22px;
+            background-color: #eaf3fd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(41, 128, 185, 0.2);
+        }
+
+        nav a:hover, nav a:focus {
+            background-color: #2980b9;
+            color: white;
+            box-shadow: 0 4px 12px rgba(41, 128, 185, 0.5);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 15px 0;
+            background-color: transparent;
+            color: #fff;
+            text-align: center;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+        
+        /* Hamburger Menu Styles */
+        .hamburger-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 10px;
+        }
+
+        .bar1, .bar2, .bar3 {
+            width: 28px;
+            height: 4px;
+            background-color: #fff;
+            margin: 5px 0;
+            transition: 0.4s;
+            border-radius: 2px;
+        }
+
+        .change .bar1 {
+            transform: rotate(-45deg) translate(-7px, 5px);
+        }
+
+        .change .bar2 {
+            opacity: 0;
+        }
+
+        .change .bar3 {
+            transform: rotate(45deg) translate(-6px, -6px);
+        }
+
+        /* Sidenav Styles */
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            backdrop-filter: blur(5px);
+        }
+
+        .sidenav .closebtn {
+            display: none; /* Hide the old close button */
+        }
+        
+        .sidenav .closebtn:hover {
+            color: #f1f1f1;
+        }
+
+        .sidenav-content {
+            padding: 20px 30px;
+            color: #f1f1f1;
+        }
+
+        .sidenav h3 {
+            font-size: 1.8rem;
+            color: #2980b9;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sidenav p, .sidenav address {
+            font-size: 1rem;
+            line-height: 1.7;
+            font-style: normal;
+        }
+        
+        .sidenav i {
+            margin-right: 12px;
+            color: #2980b9;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidenav a {
+            color: #3498db;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .sidenav a:hover {
+            color: #fff;
+        }
+
+        .sidenav .account-info, .sidenav .about-us, .sidenav .contact-us {
+            margin-bottom: 30px;
+        }
+
+        .sidenav .logout-link {
+            margin-top: 20px;
+        }
+
+        .sidenav .logout-link a {
+            display: inline-block;
+            color: #fff;
+            background-color: #c0392b;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .sidenav .logout-link a:hover {
+            background-color: #e74c3c;
+        }
+
+        /* Receptionist dashboard specific styles */
+        .dashboard-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .dashboard-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .dashboard-card i {
+            font-size: 2.5rem;
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+        
+        .dashboard-card h3 {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+        
+        .dashboard-card p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="hamburger-container" onclick="toggleNav(this)">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+    </div>
+
+    <div id="sideNav" class="sidenav">
+        <div class="sidenav-content">
+            <div class="account-info">
+                <h3><i class="fas fa-user-tie"></i> Receptionist Account</h3>
+                <p>Welcome, <strong>{{ user.username|default:'Receptionist' }}</strong></p>
+                <div class="logout-link">
+                    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div class="about-us">
+                <h3><i class="fas fa-info-circle"></i> About LMS</h3>
+                <p>Our library management system provides an efficient way to manage books, members, and lending processes, making everything simple and effective.</p>
+            </div>
+            <div class="contact-us">
+                <h3><i class="fas fa-address-book"></i> Contact Support</h3>
+                <address>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Library St, Booktown</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+1234567890">(123) 456-7890</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:support@library.com">support@library.com</a></p>
+                </address>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="content-container">
+            <h1><i class="fas fa-user-tie"></i> Receptionist Dashboard</h1>
+            <p>Manage daily library operations efficiently.</p>
+            
+            <div class="dashboard-section">
+                <a href="{% url 'manage_books' %}" class="dashboard-card" style="text-decoration:none;">
+                    <i class="fas fa-book"></i>
+                    <h3>Manage Books</h3>
+                    <p>View, add, or update books in the library</p>
+                </a>
+                
+                <a href="{% url 'manage_requests' %}" class="dashboard-card" style="text-decoration:none;">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Issue/Return Requests</h3>
+                    <p>Manage book borrowing and returns</p>
+                </a>
+                
+                <a href="{% url 'manage_users' %}" class="dashboard-card" style="text-decoration:none;">
+                    <i class="fas fa-users-cog"></i>
+                    <h3>Manage Member</h3>
+                    <p>Ban or Deban library members</p>
+                </a>
+                
+                <a href="{% url 'collect_fines' %}" class="dashboard-card" style="text-decoration:none;">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Collect Fines</h3>
+                    <p>Process overdue fines and payments</p>
+                </a>
+            </div>
+            
+            <!-- <nav>
+                <a href="{% url 'add_book' %}"><i class="fas fa-book-medical"></i> Add Books</a>
+                <a href="{% url 'book_list' %}"><i class="fas fa-book"></i> Book List</a>
+                <a href="{% url 'issue_book' %}"><i class="fas fa-hand-holding-heart"></i> Issue Book</a>
+                <a href="{% url 'issued_books' %}"><i class="fas fa-list"></i> Issued Books</a>
+                <a href="{% url 'member_list' %}"><i class="fas fa-users"></i> Members</a>
+            </nav> -->
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Library Management System. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleNav(x) {
+            x.classList.toggle("change");
+            let sideNav = document.getElementById("sideNav");
+            if (sideNav.style.width === "350px") {
+                sideNav.style.width = "0";
+            } else {
+                sideNav.style.width = "350px";
+            }
+        }
+    </script>
+</body>
+</html>

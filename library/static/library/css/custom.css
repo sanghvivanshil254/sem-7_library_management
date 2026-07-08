@@ -1,0 +1,275 @@
+/* Custom styles for Library Management System */
+
+/* General styles */
+body {
+    font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+html, body { height: 100%; }
+body { display:flex; flex-direction:column; }
+main.content { flex:1 0 auto; }
+footer.main-footer { margin-top:auto; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header */
+.main-header {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.site-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.main-nav .nav-link {
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.main-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+/* Cards */
+.card {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    font-weight: 700;
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* Buttons */
+.btn {
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+    background-color: #2ecc71;
+    border-color: #2ecc71;
+}
+
+.btn-success:hover {
+    background-color: #27ae60;
+    border-color: #27ae60;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+    border-color: #c0392b;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Tables */
+/* Bootstrap base table enhancements */
+.table { box-shadow: 0 2px 10px rgba(0,0,0,.05); border-radius:8px; overflow:hidden; }
+.table thead th { background:#3498db; color:#fff; font-weight:600; border-bottom:none; padding:12px 15px; }
+.table tbody tr:hover { background:#f5f8fa; }
+
+/* Unified custom data table (works for both light and dark themes) */
+.data-table { width:100%; border-collapse:collapse; font-size:.875rem; background:#ffffff; border:1px solid #e3e6ea; border-radius:8px; overflow:hidden; }
+.data-table thead th { background:#f1f3f5; color:#2c3e50; font-weight:600; padding:10px 12px; text-align:left; border-bottom:1px solid #d8dde2; }
+.data-table tbody td { padding:8px 12px; border-bottom:1px solid #eceff2; }
+.data-table tbody tr:last-child td { border-bottom:none; }
+.data-table tbody tr:hover { background:#f6f9fb; }
+.data-table .status-overdue { color:#c62828; font-weight:600; }
+
+/* Dark overrides */
+.dark-layout .data-table { background:#1d1f23; border:1px solid #2a2f37; }
+.dark-layout .data-table thead th { background:#22262b; color:#e6e9ed; border-bottom:1px solid #2f353d; }
+.dark-layout .data-table tbody td { border-bottom:1px solid #242a31; color:#e0e3e7; }
+.dark-layout .data-table tbody tr:hover { background:#272d34; }
+.dark-layout .data-table .status-overdue { color:#f87171; }
+
+/* Forms */
+.form-control {
+    border-radius: 4px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #495057;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 4px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+/* Section headers */
+.section-header {
+    margin-bottom: 30px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+.section-header h2 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Footer */
+.main-footer {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px 0;
+    margin-top: 50px;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Icons */
+.icon-lg {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #3498db;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .section-header a {
+        margin-top: 10px;
+    }
+    
+    .search-filter form {
+        flex-direction: column;
+    }
+    
+    .search-filter input[type="text"] {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .search-filter button {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* ------------------------------ */
+/* Dark Theme Additions           */
+/* ------------------------------ */
+.dark-layout { background:#121418; color:#e0e3e7; }
+.dark-layout .main-header { background:linear-gradient(135deg,#1f2a33 0%, #1a232b 100%); }
+.dark-layout .site-title a { color:#f5f7fa !important; }
+.dark-layout .nav-link { color:#d0d6dc !important; }
+.dark-layout .nav-link:hover { background:#26323b; }
+.dark-layout .card, .dark-layout .dashboard-card { background:#1d252c; color:#e0e3e7; border:1px solid #2a3540; }
+.dark-layout .card-header { background:#232d36; border-bottom:1px solid #2f3b46; }
+.dark-layout .btn-primary { background:#2563eb; border-color:#2563eb; }
+.dark-layout .btn-primary:hover { background:#1d4ed8; border-color:#1d4ed8; }
+.dark-layout .btn-danger { background:#dc2626; border-color:#dc2626; }
+.dark-layout .btn-danger:hover { background:#b91c1c; border-color:#b91c1c; }
+.dark-layout .form-control { background:#1e2730; border:1px solid #34424e; color:#e0e3e7; }
+.dark-layout .form-control:focus { background:#25303a; color:#fff; border-color:#2563eb; box-shadow:0 0 0 0.2rem rgba(37,99,235,0.25); }
+.dark-layout table, .dark-layout .table { background:#1d252c; color:#e0e3e7; }
+.dark-layout table thead th, .dark-layout .table thead th { background:#27323b; color:#f0f3f6; border-bottom:1px solid #36424d; }
+.dark-layout table tbody tr:hover { background:#242e36; }
+.dark-layout .main-footer { background:#1a232b; }
+.dark-layout .alert { background:#24303a; border:1px solid #33414c; color:#d5dbe0; }
+.dark-layout a { color:#4eaaff; }
+.dark-layout a:hover { color:#82c3ff; }
+
+/* Utility */
+.inline-form { display:inline; }
+
+/* -------------------------------------------------- */
+/* Force pure white text for all elements in dark theme*/
+/* -------------------------------------------------- */
+.dark-layout { color:#ffffff !important; }
+.dark-layout h1, .dark-layout h2, .dark-layout h3, .dark-layout h4, .dark-layout h5, .dark-layout h6,
+.dark-layout p, .dark-layout span, .dark-layout label, .dark-layout li, .dark-layout dt, .dark-layout dd,
+.dark-layout th, .dark-layout td, .dark-layout a, .dark-layout strong, .dark-layout em,
+.dark-layout .card, .dark-layout .card-header, .dark-layout .badge, .dark-layout .alert,
+.dark-layout .modal, .dark-layout .modal-title, .dark-layout .btn, .dark-layout .form-label,
+.dark-layout .form-control, .dark-layout .data-table thead th, .dark-layout .data-table tbody td { color:#ffffff !important; }
+
+/* Links remain white; underline on hover for affordance */
+.dark-layout a { color:#ffffff !important; }
+.dark-layout a:hover { color:#ffffff !important; text-decoration:underline; }
+
+/* Table specific */
+.dark-layout table, .dark-layout .table, .dark-layout .data-table { color:#ffffff !important; }
+.dark-layout table thead th, .dark-layout .table thead th, .dark-layout .data-table thead th { color:#ffffff !important; }
+
+/* Override bootstrap contextual text utilities to keep white */
+.dark-layout [class^="text-"], .dark-layout [class*=" text-"] { color:#ffffff !important; }
+
+/* Badges with warning background need darker background for contrast */
+.dark-layout .badge.bg-warning { background-color:#b88700 !important; color:#ffffff !important; }
+.dark-layout .badge.bg-info { background-color:#2563eb !important; color:#ffffff !important; }
+.dark-layout .badge.bg-light { background-color:#4b5563 !important; color:#ffffff !important; }
+
+/* Form placeholder text */
+.dark-layout ::placeholder { color:#f0f0f0 !important; opacity:1; }
+
+/* Buttons already have backgrounds; ensure text white */
+.dark-layout .btn { color:#ffffff !important; }

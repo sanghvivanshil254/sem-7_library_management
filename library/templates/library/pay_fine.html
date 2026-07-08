@@ -1,0 +1,13 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Pay Fine{% endblock %}
+
+{% block content %}
+  <h2>Pay Fine</h2>
+  <p>Are you sure you want to mark the fine of ${{ fine.amount }} for "{{ fine.issue_record.book_copy.book.title }}" as paid?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Payment</button>
+    <a href="{% url 'manage_fines' %}">Cancel</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | Library Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'library/base.css' %}">
+    <link rel="stylesheet" href="{% static 'library/form.css' %}">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url("{% static 'library/images/login.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+        }
+        
+        .form-container {
+            width: 500px;
+            height: 480px;
+            padding: 22px 25px;
+            overflow-y: auto;
+        }
+        
+        .form-title {
+            margin-bottom: 5px;
+            font-size: 1.8em;
+        }
+        
+        .form-group {
+            margin-bottom: 4px;
+        }
+        
+        .form-button {
+            margin-top: 3px;
+            height: 40px;
+        }
+        
+        label.form-label {
+            margin-bottom: 2px;
+            font-size: 0.95em;
+        }
+        
+        /* Specific styles for register form */
+        .form-content {
+            gap: 2px;
+        }
+        
+        .errorlist {
+            font-size: 0.7em;
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h2 class="form-title">Register</h2>
+        </div>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <form method="post" class="form-content" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <ul class="errorlist">
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <div class="form-group">
+                <label class="form-label" for="id_username">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                <ul class="errorlist">
+                    {% for error in form.username.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="id_email">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <ul class="errorlist">
+                    {% for error in form.email.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="id_mobile">Mobile Number</label>
+                {{ form.mobile }}
+                {% if form.mobile.errors %}
+                <ul class="errorlist">
+                    {% for error in form.mobile.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="id_password1">Password</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                <ul class="errorlist">
+                    {% for error in form.password1.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="id_password2">Confirm Password</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                <ul class="errorlist">
+                    {% for error in form.password2.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <button type="submit" class="form-button">Register</button>
+        </form>
+        <div class="form-footer">
+            <a href="{% url 'login' %}" class="form-link">Already have an account? Login</a>
+        </div>
+    </div>
+</body>
+</html>

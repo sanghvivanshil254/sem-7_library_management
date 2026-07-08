@@ -1,0 +1,13 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Reserve {{ book.title }}{% endblock %}
+
+{% block content %}
+  <h2>Reserve Book: {{ book.title }}</h2>
+  <p>Are you sure you want to reserve this book?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Reservation</button>
+    <a href="{% url 'book_list' %}">Cancel</a>
+  </form>
+{% endblock %}

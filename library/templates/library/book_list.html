@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'library/base.css' %}">
+    <link rel="stylesheet" href="{% static 'library/book_list.css' %}">
+</head>
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}" class="home-button">Home</a>
+        <h1>Book List</h1>
+        
+        <form method="get" action="{% url 'book_list' %}" class="search-form">
+            <input type="text" name="q" placeholder="Search by title, author, publisher, genre, language..." value="{{ request.GET.q }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="container-fluid">
+        <div class="book-list">
+            {% for book in books %}
+            <div class="book-item" data-id="{{ book.id }}">
+                <img src="{{ book.cover_image.url|default:'/static/library/images/covers/default_cover.jpg' }}" alt="{{ book.title }}" class="book-cover">
+                <h3>{{ book.title }}</h3>
+                <p><strong>Author:</strong> {{ book.author }}</p>
+                <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+                <p><strong>Genre:</strong> {{ book.genre|default:"Not specified" }}</p>
+                <p><strong>Language:</strong> {{ book.language|default:"Not specified" }}</p>
+                <p><strong>Copies:</strong> <span id="copies-{{ book.id }}">{{ book.available_copies }}</span> available / {{ book.total_copies }} total</p>
+                {% if not user.groups.all.0.name == 'Receptionist' %}
+                <div class="button-group">
+                    <button class="borrow-btn" data-book-id="{{ book.id }}">Borrow</button>
+                    <button class="return-btn" data-book-id="{{ book.id }}">Return</button>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.querySelector('input[name="q"]');
+        const bookItems = document.querySelectorAll('.book-item');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+
+            bookItems.forEach(function(bookItem) {
+                const title = bookItem.querySelector('h3').textContent.toLowerCase();
+                const author = bookItem.querySelector('p:nth-of-type(1)').textContent.toLowerCase();
+                const publisher = bookItem.querySelector('p:nth-of-type(2)').textContent.toLowerCase();
+                const genre = bookItem.querySelector('p:nth-of-type(3)').textContent.toLowerCase();
+                const language = bookItem.querySelector('p:nth-of-type(4)').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || author.includes(searchTerm) || publisher.includes(searchTerm) || genre.includes(searchTerm) || language.includes(searchTerm)) {
+                    bookItem.style.display = 'block';
+                } else {
+                    bookItem.style.display = 'none';
+                }
+            });
+        });
+
+        document.querySelectorAll('.borrow-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const bookId = this.dataset.bookId;
+                fetch(`/api/borrow/${bookId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert('Request sent successfully!');
+                        if (data.book && data.book.available_copies !== undefined) {
+                            document.getElementById(`copies-${bookId}`).textContent = data.book.available_copies;
+                        }
+                    } else {
+                        alert(data.message);
+                    }
+                });
+            });
+        });
+
+        document.querySelectorAll('.return-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const bookId = this.dataset.bookId;
+                fetch(`/api/return/${bookId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert('Request sent successfully!');
+                        if (data.book && data.book.available_copies !== undefined) {
+                            document.getElementById(`copies-${bookId}`).textContent = data.book.available_copies;
+                        }
+                    } else {
+                        alert(data.message);
+                    }
+                });
+            });
+        });
+    });
+    </script>
+</body>
+</html>

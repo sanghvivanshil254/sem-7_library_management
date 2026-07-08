@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="{% static 'library/css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-dymIY7+f7bJPEYhYzu3/n6PvJEa3TBUnIFVnyGryDxkS7jH9MuNoMNFc13JUO2c+hJ1ytY1/6V2vNhbbX6ulwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="dashboard-page admin-dashboard">
+    <div class="hamburger-container" onclick="toggleNav(this)">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+    </div>
+
+    <div id="sideNav" class="sidenav">
+        <div class="sidenav-content">
+            <div class="account-info">
+                <h3><i class="fas fa-user-shield"></i> Admin Account</h3>
+                <p>Welcome, <strong>{{ user.username|default:'Admin' }}</strong></p>
+                <div class="logout-link">
+                    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div class="about-us">
+                <h3><i class="fas fa-info-circle"></i> About LMS</h3>
+                <p>Our library management system provides an efficient way to manage books, members, and lending processes, making everything simple and effective.</p>
+            </div>
+            <div class="contact-us">
+                <h3><i class="fas fa-address-book"></i> Contact Support</h3>
+                <address>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Library St, Booktown</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+1234567890">(123) 456-7890</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:admin@library.com">admin@library.com</a></p>
+                </address>
+            </div>
+            <div class="system-settings">
+                <h3><i class="fas fa-cog"></i> System Settings</h3>
+                <a href="#">Setting 1</a>
+                <a href="#">Setting 2</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="content-container">
+            <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+            <p>Manage your library system with complete control.</p>
+            
+            <div class="dashboard-section">
+                <a href="{% url 'manage_users' %}" class="dashboard-card" aria-label="User Management">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>Users</title><path d="M20 34c-6.6 0-12-5.4-12-12S13.4 10 20 10s12 5.4 12 12-5.4 12-12 12zm24 0c-4.4 0-8-3.6-8-8 0-1.5.4-2.9 1.1-4.1C36 20.9 35 18.6 35 16c0-5 4-9 9-9s9 4 9 9-4 9-9 9c-.7 0-1.4-.1-2-.2 0 3.5-2.9 6.2-6 6.2zM6 54c0-8 6.7-14 14-14h.3c2.3 1.4 5 2.2 7.7 2.2s5.4-.8 7.7-2.2h.3c7.3 0 14 6 14 14v4H6v-4zm34.4-14c2.1-.9 3.9-2.3 5.3-4 6.4.3 11.3 5.7 11.3 12v4H58v-4c0-7.1-5.1-13-11.6-14z"/></svg>
+                    </div>
+                    <h3>User Management</h3>
+                    <p>Manage librarians and member accounts</p>
+                </a>
+                <a href="{% url 'manage_books' %}" class="dashboard-card" style="text-decoration:none;">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>Books</title><path d="M10 8h24c3.3 0 6 2.7 6 6v38c0-3.3-2.7-6-6-6H10v-4h24c2.2 0 4 .9 5.3 2.3V14c0-1.1-.9-2-2-2H10v-4zm0 48h24c3.3 0 6 2.7 6 6H10c-2.2 0-4-1.8-4-4V12c0-2.2 1.8-4 4-4v48zM42 12h12c2.2 0 4 1.8 4 4v40c0 2.2-1.8 4-4 4H42V12zm4 8v4h8v-4h-8zm0 10v4h8v-4h-8z"/></svg>
+                    </div>
+                    <i class="fas fa-book"></i>
+                    <h3>Manage Books</h3>
+                    <p>View, add, or update books in the library</p>
+                </a>
+                <a href="{% url 'manage_membership_plans' %}" class="dashboard-card" aria-label="Currently Issued Books">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>Issued Books</title><path d="M10 12c0-2.2 1.8-4 4-4h20c3.3 0 6 2.7 6 6v38c0-3.3-2.7-6-6-6H16c-2.2 0-4 1.8-4 4V12zm30-4h10c2.2 0 4 1.8 4 4v40c0 2.2-1.8 4-4 4H40V8zm-6 14H16v4h18v-4zm0 10H16v4h18v-4zM46 18h4v-4h-4v4zm0 10h4v-4h-4v4zm0 10h4v-4h-4v4z"/></svg>
+                    </div>
+                    <h3>Issued Books</h3>
+                    <p>View all currently issued books</p>
+                </a>
+                <a href="{% url 'reports' %}" class="dashboard-card" aria-label="Reports &amp; Analytics">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>Reports</title><path d="M8 8h48v48H8V8zm8 34l10-14 8 10 12-18 6 8v12H16zm0-8v-8l6 4-6 4z"/></svg>
+                    </div>
+                    <h3>Reports</h3>
+                    <p>View transaction logs and analytics</p>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Library Management System. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleNav(x) {
+            x.classList.toggle("change");
+            let sideNav = document.getElementById("sideNav");
+            if (sideNav.style.width === "350px") {
+                sideNav.style.width = "0";
+            } else {
+                sideNav.style.width = "350px";
+            }
+        }
+    </script>
+</body>
+</html>

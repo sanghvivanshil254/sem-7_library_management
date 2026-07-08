@@ -1,0 +1,42 @@
+{% extends 'library/base.html' %}
+{% block body_class %}dark-layout{% endblock %}
+
+{% block title %}Currently Issued Books{% endblock %}
+
+{% block content %}
+    <div class="mt-4">
+        <h2 class="mb-3">Currently Issued Books</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Member</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rec in issued_records %}
+                        <tr>
+                            <td>{{ rec.book.title }}</td>
+                            <td>{{ rec.member.username }}</td>
+                            <td>{{ rec.issue_date|date:"Y-m-d H:i" }}</td>
+                            <td>{{ rec.due_date|date:"Y-m-d" }}</td>
+                            <td>
+                                {% if rec.due_date and rec.due_date < now %}
+                                    <span class="status-overdue">Overdue</span>
+                                {% else %}
+                                    Active
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5" class="text-center">No currently issued books.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

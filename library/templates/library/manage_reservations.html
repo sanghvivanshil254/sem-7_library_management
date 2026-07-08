@@ -1,0 +1,35 @@
+{% extends 'library/base.html' %}
+{% block body_class %}dark-layout{% endblock %}
+
+{% block title %}Manage Reservations{% endblock %}
+
+{% block content %}
+  <h2>Manage Reservations</h2>
+  <div class="table-responsive">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Reservation Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reservation in reservations %}
+        <tr>
+          <td>{{ reservation.book.title }}</td>
+          <td>{{ reservation.member.user.username }}</td>
+          <td>{{ reservation.reservation_date }}</td>
+          <td>{{ reservation.status }}</td>
+          <td>
+            <a href="{% url 'update_reservation' reservation.id %}">Edit</a>
+            <a href="{% url 'cancel_reservation' reservation.id %}">Cancel</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endblock %}

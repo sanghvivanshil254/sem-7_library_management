@@ -1,0 +1,72 @@
+/* Dashboard shared styles (extracted from member/admin inline CSS) */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
+
+.dashboard-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('../images/home.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    color: #333;
+}
+
+.dashboard-page .main-content { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%; padding: 20px; }
+.dashboard-page .content-container { background-color: rgba(255,255,255,0.9); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.15); max-width: 800px; width: 90%;  }
+.dashboard-page h1 { color: #2c3e50; font-size: 3rem; margin: 0 0 .5rem; text-shadow: 1px 1px 2px #f0f0f0; font-weight: 700; display:flex; align-items:center; gap:.6rem; justify-content:center; }
+.dashboard-page p { margin-top: 0; }
+
+/* Navigation buttons row (quick links) */
+.dashboard-page nav { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.dashboard-page nav a { text-decoration: none; color: #2980b9; font-weight: 600; padding: 12px 22px; background-color: #eaf3fd; border-radius: 8px; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(41,128,185,0.2); font-size: .9rem; }
+.dashboard-page nav a:hover, .dashboard-page nav a:focus { background-color: #2980b9; color: #fff; box-shadow: 0 4px 12px rgba(41,128,185,0.5); transform: translateY(-2px); }
+
+.dashboard-page footer { position: fixed; bottom: 0; width: 100%; padding: 15px 0; background: transparent; color: #fff; text-align: center; font-size: 0.85rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
+
+/* Hamburger & sidenav */
+.hamburger-container { position: absolute; top: 20px; left: 20px; cursor: pointer; z-index: 1001; padding: 10px; }
+.hamburger-container .bar1, .hamburger-container .bar2, .hamburger-container .bar3 { width: 28px; height: 4px; background-color: #fff; margin: 5px 0; transition: .4s; border-radius: 2px; }
+.hamburger-container.change .bar1 { transform: rotate(-45deg) translate(-7px,5px); }
+.hamburger-container.change .bar2 { opacity: 0; }
+.hamburger-container.change .bar3 { transform: rotate(45deg) translate(-6px,-6px); }
+
+.sidenav { height: 100%; width: 0; position: fixed; z-index: 1000; top:0; left:0; background-color: rgba(0,0,0,0.9); overflow-x: hidden; transition:.5s; padding-top:60px; backdrop-filter: blur(5px); }
+.sidenav-content { padding: 20px 30px; color:#f1f1f1; }
+.sidenav h3 { font-size:1.8rem; color:#2980b9; border-bottom:2px solid #2980b9; padding-bottom:10px; margin:0 0 20px; }
+.sidenav p, .sidenav address { font-size:1rem; line-height:1.7; font-style:normal; margin:0 0 10px; }
+.sidenav i { margin-right:12px; color:#2980b9; width:20px; text-align:center; }
+.sidenav a { color:#3498db; text-decoration:none; transition:.3s; }
+.sidenav a:hover { color:#fff; }
+.sidenav .logout-link a { display:inline-block; color:#fff; background:#c0392b; padding:10px 20px; border-radius:5px; font-weight:600; transition:background .3s; }
+.sidenav .logout-link a:hover { background:#e74c3c; }
+
+/* Dashboard cards */
+.dashboard-section { display:grid; grid-template-columns: repeat(2, minmax(250px, 1fr)); gap:20px; margin-top:25px; }
+.dashboard-card { background:#f8f9fa; border-radius:10px; padding:25px 20px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.1); transition:all .3s ease; text-decoration:none; color:inherit; display:block; cursor:pointer; }
+.dashboard-card:hover { transform:translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+.dashboard-card .card-icon { margin-bottom:15px; display:flex; justify-content:center; }
+.dashboard-card .card-icon svg { width:48px; height:48px; fill:#2980b9; }
+.dashboard-card h3 { margin:10px 0 6px; color:#2c3e50; font-size:1.15rem; }
+.dashboard-card p { color:#556; font-size:0.85rem; margin:0; line-height:1.3; }
+
+/* Quick nav (secondary button row) */
+.quick-nav { margin-top: 28px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.quick-nav a { text-decoration:none; background:#eaf3fd; color:#2980b9; padding:10px 18px; border-radius:6px; font-weight:600; font-size:.85rem; box-shadow:0 2px 5px rgba(41,128,185,.2); transition:.3s; }
+.quick-nav a:hover { background:#2980b9; color:#fff; box-shadow:0 4px 12px rgba(41,128,185,.45); transform:translateY(-2px); }
+
+/* Role specific hooks (placeholders removed to satisfy linter). Add styles like:
+  .admin-dashboard .dashboard-card { border-top:4px solid #2980b9; }
+  when needed. */
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .dashboard-page h1 { font-size: 2.2rem; }
+  .content-container { padding: 30px 25px; }
+  .dashboard-card { padding: 20px 15px; }
+  .dashboard-card .card-icon svg { width:40px; height:40px; }
+  .dashboard-section { grid-template-columns: 1fr; }
+}

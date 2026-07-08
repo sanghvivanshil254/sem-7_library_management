@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Member Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="{% static 'library/css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-dymIY7+f7bJPEYhYzu3/n6PvJEa3TBUnIFVnyGryDxkS7jH9MuNoMNFc13JUO2c+hJ1ytY1/6V2vNhbbX6ulwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="dashboard-page member-dashboard">
+    <div class="hamburger-container" onclick="toggleNav(this)">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+    </div>
+
+    <div id="sideNav" class="sidenav">
+        <div class="sidenav-content">
+            <div class="account-info">
+                <h3><i class="fas fa-user"></i> Member Account</h3>
+                <p>Welcome, <strong>{{ user.username|default:'Member' }}</strong></p>
+                <div class="logout-link">
+                    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div class="about-us">
+                <h3><i class="fas fa-info-circle"></i> About LMS</h3>
+                <p>Our library management system provides an efficient way to manage books, members, and lending processes, making everything simple and effective.</p>
+            </div>
+            <div class="contact-us">
+                <h3><i class="fas fa-address-book"></i> Contact Us</h3>
+                <address>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Library St, Booktown</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+1234567890">(123) 456-7890</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:help@library.com">help@library.com</a></p>
+                </address>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="content-container">
+            <h1><i class="fas fa-user"></i> Member Dashboard</h1>
+            <p>Explore our collection and manage your borrowings.</p>
+            
+            <div class="dashboard-section">
+                <a href="{% url 'book_list' %}" class="dashboard-card" aria-label="Find Books">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>Search</title><path d="M28 10c9.9 0 18 8.1 18 18 0 3.9-1.2 7.5-3.3 10.4l11.4 11.4-5.6 5.6L37 44.1C34.1 46.3 30 48 26 48 16.1 48 8 39.9 8 30S16.1 10 26 10h2zm-2 8c-6.1 0-11 4.9-11 11s4.9 11 11 11c2.4 0 4.7-.8 6.5-2.1l1.2-1 1 1.2c.4.5.9 1 1.4 1.5.2-.4.4-.9.6-1.3l.5-1.3.9.9c1.2-1.8 1.9-4 1.9-6.4 0-6.1-4.9-11-11-11z"/></svg>
+                    </div>
+                    <h3>Find Books</h3>
+                    <p>Search and discover books in our collection</p>
+                </a>
+                <a href="{% url 'issued_books' %}" class="dashboard-card" aria-label="My Books">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>My Books</title><path d="M14 10h24c3.3 0 6 2.7 6 6v38c0-3.3-2.7-6-6-6H14V10zm0 44h24c3.3 0 6 2.7 6 6H14c-2.2 0-4-1.8-4-4V14c0-2.2 1.8-4 4-4v44zm32-44h8c2.2 0 4 1.8 4 4v40c0 2.2-1.8 4-4 4h-8V10z"/></svg>
+                    </div>
+                    <h3>My Books</h3>
+                    <p>View your currently borrowed books</p>
+                </a>
+                <a href="{% url 'issued_books' %}?status=returned" class="dashboard-card" aria-label="Borrowing History">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>History</title><path d="M32 6c14.4 0 26 11.6 26 26S46.4 58 32 58 6 46.4 6 32h8c0 9.9 8.1 18 18 18s18-8.1 18-18S41.9 14 32 14c-4.5 0-8.7 1.7-12 4.4V26H10V10h16v8h-6.2C23 15.6 27.3 14 32 14c9.9 0 18 8.1 18 18s-8.1 18-18 18S14 41.9 14 32h8c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10v10h-8V20.5C26.4 17.8 29.1 16 32 16c8.8 0 16 7.2 16 16s-7.2 16-16 16S16 40.8 16 32h4c0 6.6 5.4 12 12 12s12-5.4 12-12S38.6 20 32 20v12h-4V18.5"/></svg>
+                    </div>
+                    <h3>Borrowing History</h3>
+                    <p>See your past borrowing activity</p>
+                </a>
+                <a href="{% url 'member_profile' user.id %}" class="dashboard-card" aria-label="Profile Settings">
+                    <div class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" role="img"><title>Profile</title><path d="M32 6c7.2 0 13 5.8 13 13s-5.8 13-13 13-13-5.8-13-13S24.8 6 32 6zm0 30c10.5 0 19 8.5 19 19v3H13v-3c0-10.5 8.5-19 19-19z"/></svg>
+                    </div>
+                    <h3>Profile Settings</h3>
+                    <p>Update your account information</p>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Library Management System. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleNav(x) {
+            x.classList.toggle("change");
+            let sideNav = document.getElementById("sideNav");
+            if (sideNav.style.width === "350px") {
+                sideNav.style.width = "0";
+            } else {
+                sideNav.style.width = "350px";
+            }
+        }
+    </script>
+</body>
+</html>

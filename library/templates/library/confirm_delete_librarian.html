@@ -1,0 +1,46 @@
+{% extends 'library/base.html' %}
+{% load static %}
+
+{% block title %}Delete Librarian{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <h5>Are you sure you want to delete this librarian account?</h5>
+                        <hr>
+                        <p><strong>Name:</strong> {{ librarian.get_full_name|default:librarian.username }}</p>
+                        <p><strong>Username:</strong> {{ librarian.username }}</p>
+                        <p><strong>Email:</strong> {{ librarian.email }}</p>
+                        <p><strong>Role:</strong> 
+                            {% for group in librarian.groups.all %}
+                                {{ group.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </p>
+                        <hr>
+                        <p class="mb-0"><i class="fas fa-exclamation-triangle"></i> <strong>Warning:</strong> This action cannot be undone. All data associated with this account will be permanently deleted.</p>
+                    </div>
+                    
+                    <form method="post" class="d-inline">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'manage_users' %}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Delete Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

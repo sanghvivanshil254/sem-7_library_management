@@ -1,0 +1,36 @@
+{% extends 'library/base.html' %}
+{% block body_class %}dark-layout{% endblock %}
+
+{% block title %}Manage Fines{% endblock %}
+
+{% block content %}
+  <h2>Manage Fines</h2>
+  <div class="table-responsive">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Member</th>
+        <th>Book</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fine in fines %}
+        <tr>
+          <td>{{ fine.member.user.username }}</td>
+          <td>{{ fine.issue_record.book_copy.book.title }}</td>
+          <td>${{ fine.amount }}</td>
+          <td>{{ fine.status }}</td>
+          <td>
+            {% if fine.status == 'unpaid' %}
+              <a href="{% url 'pay_fine' fine.id %}">Mark as Paid</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endblock %}

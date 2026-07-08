@@ -1,0 +1,167 @@
+{% extends 'library/base.html' %}
+{% block title %}Pending Book Requests{% endblock %}
+{% block body_class %}dark-layout{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4 text-info"><i class="fas fa-tasks me-2"></i>Pending Book Requests</h1>
+    <div class="card bg-dark text-white shadow-lg border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Member</th>
+                            <th>Type</th>
+                            <th>Request Time</th>
+                            <th>Borrowed/Return Time</th>
+                            <th>Penalty</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in pending_requests %}
+                        <tr>
+                            <td>{{ req.book.title }}</td>
+                            <td>{{ req.book.author }}</td>
+                            <td>{{ req.book.isbn }}</td>
+                            <td>{{ req.member.username }}</td>
+                            <td>{{ req.get_request_type_display }}</td>
+                            <td>{{ req.request_time|date:'Y-m-d H:i' }}</td>
+                            <td>
+                                {% if req.request_type == 'borrow' %}-{% else %}
+                                    {% if req.issue_record %}{{ req.issue_record.due_date|date:'Y-m-d H:i' }}{% else %}-{% endif %}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if req.penalty %}
+                                    <span class="badge bg-danger">₹{{ req.penalty }}</span>
+                                {% else %}-{% endif %}
+                            </td>
+                            <td>
+                                <div class="cap-control" aria-label="Request actions">
+                                    <button class="cap-btn accept-btn" data-id="{{ req.id }}" title="Accept">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="cap-btn decline-btn" data-id="{{ req.id }}" title="Decline">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="9" class="text-center">No pending requests.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<form id="csrf-form" style="display:none;">{% csrf_token %}</form>
+<style>
+.cap-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.cap-btn {
+    border: 1px solid #888;
+    background: #232323;
+    color: #fff;
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    cursor: pointer;
+    outline: none;
+}
+.cap-btn.accept-btn {
+    border-color: #28a745;
+    color: #28a745;
+}
+.cap-btn.accept-btn:hover {
+    background: #28a745;
+    color: #fff;
+}
+.cap-btn.decline-btn {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+.cap-btn.decline-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+</style>
+<script>
+// Get CSRF token from hidden form
+function getCSRFToken() {
+    return document.querySelector('#csrf-form input[name="csrfmiddlewaretoken"]').value;
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const acceptBtns = document.querySelectorAll('.accept-btn');
+    acceptBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const reqId = this.getAttribute('data-id');
+            fetch(`/requests/process/${reqId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCSRFToken(),
+                    'Accept': 'application/json',
+                },
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Network response was not ok');
+                return res.json();
+            })
+            .then(data => {
+                if(data.status === 'success') {
+                    this.closest('tr').remove();
+                } else {
+                    alert(data.message || 'Error processing request.');
+                }
+            })
+            .catch(err => {
+                console.error('Accept request failed:', err);
+                alert('Failed to process request. See console for details.');
+            });
+        });
+    });
+    const declineBtns = document.querySelectorAll('.decline-btn');
+    declineBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const reqId = this.getAttribute('data-id');
+            fetch(`/requests/decline/${reqId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCSRFToken(),
+                    'Accept': 'application/json',
+                },
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Network response was not ok');
+                return res.json();
+            })
+            .then(data => {
+                if(data.status === 'success') {
+                    this.closest('tr').remove();
+                } else {
+                    alert(data.message || 'Error declining request.');
+                }
+            })
+            .catch(err => {
+                console.error('Decline request failed:', err);
+                alert('Failed to decline request. See console for details.');
+            });
+        });
+    });
+});
+</script>
+{% endblock %}
